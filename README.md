@@ -5,11 +5,13 @@
 Android lets you set Claude as your default digital assistant, but the only way to call it is to hold the side key. This app adds hands-free activation: it listens for a wake word on the phone itself and, when it hears it, triggers the assistant exactly the way the side key does.
 
 - 🎙️ **Hands-free.** Say the wake word from across the room; Claude comes up already listening.
-- 🔒 **Private by design.** No internet permission, nothing recorded, nothing leaves the phone.
+- 🔒 **Private by design.** No internet permission, nothing leaves the phone. Audio is only saved by the optional training recorder, while you use it.
 - 🔋 **Light.** Listens only while the phone is unlocked and steps aside whenever another app needs the microphone.
 - 🧠 **On-device detection.** A small neural network runs locally with ONNX Runtime, every 80 ms.
 
 > **Unofficial project.** Not affiliated with, sponsored by, or endorsed by Anthropic. "Claude" is a trademark of Anthropic, PBC.
+
+> **Ce fork (FR)** ajoute un enregistreur d'exemples dans l'appli, les scripts pour entraîner un modèle sur sa propre voix ([training/README.md](training/README.md)), un choix de modèle dans l'appli, une traduction française et une signature fixe pour mettre à jour sans désinstaller ([docs/SIGNATURE.md](docs/SIGNATURE.md)).
 
 ---
 
@@ -134,7 +136,8 @@ The app falls back to this automatically if Shizuku stops (for example after a r
 ## Privacy and security
 
 - **No network access.** The manifest strips `INTERNET` and `ACCESS_NETWORK_STATE`, even if a dependency asks for them. Audio can't leave the phone through this app.
-- **Nothing is recorded.** Audio lives in a single reusable 80 ms buffer. It is never written to disk or logged.
+- **Listening records nothing.** While listening, audio lives in a single reusable 80 ms buffer. It is never written to disk or logged.
+- **Training recorder, only on demand.** The *Train on my voice* screen saves WAV files to `Download/HeyClaude/` so you can train a personal model. It only records while that screen is open and you have pressed Start, and it stops the wake word listener first. The files stay on the phone until you copy them yourself.
 - **Listens only while unlocked.** The microphone is released when the screen turns off and reopened after unlock.
 - **Steps aside for other apps.** The app doesn't reopen the microphone while any other app is recording. Android only reports that some recording is active; the app never learns which app it is or what it hears.
 - **No screen access.** No accessibility service. The app can't see what's on screen.
@@ -189,7 +192,11 @@ app/src/main/java/io/github/serifdrms/heyclaude/
 ├── shizuku/
 │   ├── ShizukuBridge.kt         Shizuku status, permission and helper binding
 │   └── AssistKeyService.kt      helper process: presses the assistant key
+├── recording/
+│   ├── RecordingSession.kt      training recorder (beeped series, long takes)
+│   └── RecordingStore.kt        WAV files in Download/HeyClaude via MediaStore
 ├── ui/HomeScreen.kt             Compose UI
+├── ui/RecordScreen.kt           training recorder screen
 └── wakeword/
     ├── FeatureExtractor.kt      streaming mel → embedding pipeline (pure Kotlin)
     ├── WakeWordDetector.kt      scoring, threshold and patience (pure Kotlin)

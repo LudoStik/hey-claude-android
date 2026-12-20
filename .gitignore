@@ -19,3 +19,6 @@ app/src/main/assets/models/hey_mycroft*.onnx
 
 # Training workspace (recordings, generated clips, feature files).
 /training/data/
+
+# Python
+__pycache__/

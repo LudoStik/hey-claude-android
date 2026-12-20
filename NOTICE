@@ -20,6 +20,11 @@ Wake word model
   Attribution-NonCommercial-ShareAlike 4.0 International license
   (https://creativecommons.org/licenses/by-nc-sa/4.0/), not under Apache-2.0.
 
+Personal wake word model (optional)
+  app/src/main/assets/models/hey_claude_perso.onnx, when present
+  Trained with the same pipeline plus the owner's own recordings (training/), so the same
+  CC BY-NC-SA 4.0 license applies. The recordings themselves are not part of this repository.
+
 Shizuku API (https://github.com/RikkaApps/Shizuku-API)
   Copyright (c) 2021 RikkaW. Licensed under the MIT License.
 
