@@ -15,8 +15,8 @@ In a new notebook cell:
 
 Optional settings, as environment variables set before %run:
     HEYCLAUDE_PHRASES   phrases for the synthetic voices, separated by |
-                        (default "hey claude|hey clode|hay clohd": English spellings that make the
-                        English voice sound closer to a French "Hey Claude")
+                        (default "hey claude|hey clode|okay claude|okay clode": the "clode" spellings
+                        make the English voice sound closer to a French "Claude")
     HEYCLAUDE_SAMPLES   synthetic examples (default 10000)
     HEYCLAUDE_STEPS     training steps (default 10000)
     HEYCLAUDE_REAL_SHARE  share of your own clips among the positives (default 0.3)
@@ -35,7 +35,7 @@ import yaml
 REPO = Path(__file__).resolve().parent.parent
 TRAINING = REPO / "training"
 RECORDINGS = Path(os.environ.get("HEYCLAUDE_RECORDINGS", "/content/drive/MyDrive/HeyClaude"))
-PHRASES = [s.strip() for s in os.environ.get("HEYCLAUDE_PHRASES", "hey claude|hey clode|hay clohd").split("|") if s.strip()]
+PHRASES = [s.strip() for s in os.environ.get("HEYCLAUDE_PHRASES", "hey claude|hey clode|okay claude|okay clode").split("|") if s.strip()]
 N_SAMPLES = int(os.environ.get("HEYCLAUDE_SAMPLES", "10000"))
 STEPS = int(os.environ.get("HEYCLAUDE_STEPS", "10000"))
 REAL_SHARE = float(os.environ.get("HEYCLAUDE_REAL_SHARE", "0.3"))

@@ -31,7 +31,7 @@ def sha256(path: Path) -> str:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("model", type=Path)
-    ap.add_argument("--label", default=f"Hey Claude (my voice, {datetime.date.today():%Y-%m-%d})")
+    ap.add_argument("--label", default=f"Hey / Ok Claude (my voice, {datetime.date.today():%Y-%m-%d})")
     args = ap.parse_args()
 
     model = p.WakeWordModel(args.model)  # fails early if it isn't a (1, frames, 96) classifier
@@ -47,7 +47,7 @@ def main():
         // Trained on synthetic speech plus the owner's own recordings. CC BY-NC-SA 4.0, see NOTICE.
         WakeWordSpec(
             id = "hey_claude_perso",
-            phrase = "Hey Claude",
+            phrase = "Hey Claude / Ok Claude",
             asset = ModelAsset(
                 path = "models/{TARGET_NAME}",
                 sha256 = "{digest}",

@@ -13,6 +13,7 @@ Usage (after prepare_data.py):
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +25,16 @@ import oww_pipeline as p  # noqa: E402
 THRESHOLDS = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
 LEAD_S, TAIL_S = 2.0, 1.0
 COOLDOWN_CHUNKS = int(10 * p.SAMPLE_RATE / p.CHUNK)  # the app pauses 10 s after a detection
+
+
+def phrase_of(name: str) -> str:
+    """Which phrase a clip holds, from the note typed in the app (e.g. "ok-salon-1m")."""
+    note = re.sub(r"^hey_claude(_test)?_", "", name.lower())
+    if re.search(r"(^|[_-])(ok|okay)([_-]|$)", note):
+        return "Ok Claude"
+    if re.search(r"(^|[_-])(hey|he)([_-]|$)", note):
+        return "Hey Claude"
+    return "non noté"
 
 
 def with_context(x: np.ndarray, rng: np.random.Generator) -> np.ndarray:
@@ -69,7 +80,7 @@ def main():
         neg_hours += len(x) / p.SAMPLE_RATE / 3600
         neg_emb.append(p.stream_embeddings(feats, x))
 
-    log(f"Test : {len(positives)} « Hey Claude », {neg_hours * 60:.1f} min de parole/bruit.")
+    log(f"Test : {len(positives)} exemples de ta phrase, {neg_hours * 60:.1f} min de parole/bruit.")
     if neg_hours < 0.5:
         log("(Moins de 30 min de négatifs : le nombre de faux déclenchements par heure est indicatif.)")
 
@@ -77,13 +88,21 @@ def main():
         pos_scores = [p.window_scores(model, e) for e in pos_emb]
         neg_scores = [p.window_scores(model, e) for e in neg_emb]
         log(f"\n=== {model.path.name}")
-        log("  seuil | détectés         | faux déclenchements")
+        groups = sorted({phrase_of(f.name) for f in positives})
+        split = len(groups) > 1
+        log("  seuil | détectés         | faux déclenchements" + "".join(f" | {g:>10s}" for g in groups if split))
         for t in THRESHOLDS:
             found = sum(1 for s in pos_scores if p.detections(s, t))
             false = sum(len(p.detections(s, t, refractory=COOLDOWN_CHUNKS)) for s in neg_scores)
             rate = f"{100 * found / len(pos_scores):5.1f} % ({found}/{len(pos_scores)})" if pos_scores else "      -"
             per_hour = f"{false} ({false / neg_hours:.1f}/h)" if neg_hours else "-"
-            log(f"  {int(t * 100):4d} % | {rate:16s} | {per_hour}")
+            row = f"  {int(t * 100):4d} % | {rate:16s} | {per_hour:19s}"
+            if split:
+                for g in groups:
+                    mine = [s for s, f in zip(pos_scores, positives) if phrase_of(f.name) == g]
+                    hit = sum(1 for s in mine if p.detections(s, t))
+                    row += f" | {100 * hit / len(mine):8.0f} %"
+            log(row)
         if pos_scores:
             peaks = sorted((float(s.max()), f.name) for s, f in zip(pos_scores, positives))
             log("  Exemples les moins bien reconnus (score max) :")

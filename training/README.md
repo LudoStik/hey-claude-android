@@ -16,7 +16,8 @@ Tes enregistrements vont dans `training/data/`, que git **ignore** : ta voix ne 
 
 ## Ce qu'il faut savoir avant de commencer
 
-- **Le modèle reconnaît une phrase, pas une personne.** S'entraîner sur ta voix le rend bien meilleur *pour toi* (accent, timbre, ton micro), mais il ne refusera pas de façon fiable quelqu'un d'autre qui dit la même chose. Et si toi-même tu dis « Hé Claude » à ton collègue, il se déclenchera. Si ça gêne au quotidien, la vraie solution est une phrase que tu n'emploies pas au bureau (il suffit de changer `HEYCLAUDE_PHRASES` et de réenregistrer).
+- **Le modèle reconnaît une phrase, pas une personne.** S'entraîner sur ta voix le rend bien meilleur *pour toi* (accent, timbre, ton micro), mais il ne refusera pas de façon fiable quelqu'un d'autre qui dit la même chose. Et si toi-même tu dis « Hé Claude » à ton collègue, il se déclenchera. Si ça gêne au quotidien, la vraie solution est une phrase que tu n'emploies pas au bureau : « Ok Claude », par exemple, que personne ne dit à ton collègue.
+- **Deux phrases : « Hey Claude » et « Ok Claude ».** Le modèle apprend les deux. Enregistre-les à peu près autant l'une que l'autre, et note toujours la phrase dans le champ « Phrase, lieu, distance » (`hey-…` ou `ok-…`) : l'évaluation donnera alors un score par phrase.
 - **Une seule voix, c'est risqué si on ne fait que ça** : le modèle apprendrait par cœur tes 100 enregistrements et raterait le 101e prononcé un peu autrement. C'est pour ça que le script garde les milliers de voix synthétiques et ajoute tes enregistrements par-dessus (environ 30 % des exemples positifs), chacun rejoué plusieurs fois avec du bruit et de la réverbération différents.
 - **Le modèle d'origine reste dans l'appli.** Tu peux revenir dessus à tout moment dans « Modèle du mot de réveil ».
 
@@ -28,9 +29,11 @@ Dans l'appli : **Entraîner sur ma voix → Enregistrer des exemples**.
 
 Les fichiers sont des WAV 16 kHz mono, rangés dans `Téléchargements/HeyClaude/` en quatre dossiers.
 
-### « Hey Claude » (entraînement) : environ 100, en 3 séances
+### « Hey / Ok Claude » (entraînement) : environ 100 par phrase, en 3 séances
 
-Appuie sur **Démarrer la série** : bip, tu dis « Hey Claude » une fois, et ça recommence toutes les 4-5 secondes. Pose le téléphone et éloigne-toi.
+**Une seule phrase par série**, et note-la au début du champ « Phrase, lieu, distance » : `hey-salon-1m`, `ok-cuisine-3m`… Les noms de fichiers ne permettent pas de deviner la phrase autrement.
+
+Appuie sur **Démarrer la série** : bip, tu dis ta phrase une fois, et ça recommence toutes les 4-5 secondes. Pose le téléphone et éloigne-toi.
 
 Varie au maximum, c'est ce qui compte le plus :
 - **distances** : 30 cm, 1 m, 2-3 m, l'autre bout de la pièce ;
@@ -40,7 +43,7 @@ Varie au maximum, c'est ce qui compte le plus :
 
 Une prise ratée (toux, bruit, tu as parlé trop tard) : **Supprimer le dernier fichier**.
 
-### « Hey Claude » (test) : environ 20, un autre jour
+### « Hey / Ok Claude » (test) : environ 20 par phrase, un autre jour
 
 Ces exemples ne servent **jamais** à l'entraînement : ils permettent de mesurer honnêtement si le modèle te reconnaît. Varie les conditions comme ci-dessus.
 
@@ -73,7 +76,7 @@ Pourquoi Colab plutôt que ton PC : le notebook d'openWakeWord ne fonctionne que
 2. **Exécution → Modifier le type d'exécution → GPU T4**.
 3. Lance **une par une** les étapes **1, 2, 3 et 4** (bouton ▶ de chaque cellule ; l'étape 4 télécharge 16 Go, compte 10-15 min).
    - Si l'étape 3 échoue avec `undefined symbol: torch_exception_get_what_without_backtrace`, ajoute la cellule décrite dans le README principal (section *Training your own wake word*), puis relance l'étape 3.
-4. *(Facultatif mais conseillé)* Étape 6 : remplace la phrase par `hey clode`, puis `hay clohd`, et écoute. Ce sont des orthographes « à l'anglaise » qui font prononcer la voix synthétique (anglaise) plus près d'un « Hey Claude » français. Garde celles qui sonnent comme toi.
+4. *(Facultatif mais conseillé)* Étape 6 : remplace la phrase par `hey clode`, puis `okay clode`, et écoute. Ce sont des orthographes « à l'anglaise » qui font prononcer la voix synthétique (anglaise) plus près d'un « Claude » à la française. Par défaut, le script utilise `hey claude`, `hey clode`, `okay claude` et `okay clode`.
 5. **Ne lance pas** les étapes 5, 7, 8, 9. À la place, ajoute une cellule (bouton **+ Code**) et colle :
 
    ```python
@@ -83,7 +86,7 @@ Pourquoi Colab plutôt que ton PC : le notebook d'openWakeWord ne fonctionne que
    !git clone --depth 1 https://github.com/LudoStik/hey-claude-android /content/hey-claude-android
    import os
    os.environ["HEYCLAUDE_RECORDINGS"] = "/content/drive/MyDrive/HeyClaude"
-   # os.environ["HEYCLAUDE_PHRASES"] = "hey claude|hey clode"   # selon ce que tu as gardé à l'étape 6
+   # os.environ["HEYCLAUDE_PHRASES"] = "hey claude|okay claude"   # pour changer les phrases des voix synthétiques
    %run /content/hey-claude-android/training/colab_personal.py
    ```
 

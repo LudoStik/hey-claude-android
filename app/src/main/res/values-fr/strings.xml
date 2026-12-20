@@ -48,24 +48,24 @@
     <string name="wake_words_only_one">Un seul modèle est inclus. Entraîne-en un sur ta voix pour avoir le choix ici.</string>
 
     <string name="train_title">Entraîner sur ma voix</string>
-    <string name="train_desc">Enregistre « Hey Claude » et des sons du quotidien en fichiers WAV, pour entraîner un modèle qui connaît ta voix et ton accent. C\'est la seule fonction qui enregistre du son, et seulement pendant que tu enregistres.</string>
+    <string name="train_desc">Enregistre « Hey Claude », « Ok Claude » et des sons du quotidien en fichiers WAV, pour entraîner un modèle qui connaît ta voix et ton accent. C\'est la seule fonction qui enregistre du son, et seulement pendant que tu enregistres.</string>
     <string name="train_open">Enregistrer des exemples</string>
 
     <string name="rec_title">Exemples d\'entraînement</string>
     <string name="rec_back">← Retour</string>
-    <string name="rec_intro">Choisis quoi enregistrer, puis appuie sur Démarrer. En série, le téléphone bipe, tu dis « Hey Claude » une fois, et ça recommence quelques secondes plus tard : tu peux donc t\'éloigner du téléphone. Garde cet écran ouvert : il reste allumé pendant l\'enregistrement.</string>
+    <string name="rec_intro">Choisis quoi enregistrer, puis appuie sur Démarrer. En série, le téléphone bipe, tu dis ta phrase (« Hey Claude » ou « Ok Claude ») une fois, et ça recommence quelques secondes plus tard : tu peux donc t\'éloigner du téléphone. Garde cet écran ouvert : il reste allumé pendant l\'enregistrement.</string>
     <string name="rec_listener_stopped">L\'écoute du mot de réveil a été arrêtée pour ne pas partager le micro. Relance-la depuis l\'écran principal ensuite.</string>
     <string name="rec_what">Quoi enregistrer</string>
-    <string name="rec_cat_wake">« Hey Claude » (entraînement)</string>
-    <string name="rec_cat_wake_desc">Environ 100 exemples : pièces, distances, vitesses et humeurs différentes.</string>
-    <string name="rec_cat_wake_test">« Hey Claude » (test)</string>
-    <string name="rec_cat_wake_test_desc">Environ 20 exemples, un autre jour. Jamais utilisés pour l\'entraînement, seulement pour mesurer le modèle.</string>
+    <string name="rec_cat_wake">« Hey / Ok Claude » (entraînement)</string>
+    <string name="rec_cat_wake_desc">Environ 100 exemples par phrase : pièces, distances, vitesses et humeurs différentes. Une phrase par série, notée ci-dessous.</string>
+    <string name="rec_cat_wake_test">« Hey / Ok Claude » (test)</string>
+    <string name="rec_cat_wake_test_desc">Environ 20 exemples par phrase, un autre jour. Jamais utilisés pour l\'entraînement, seulement pour mesurer le modèle.</string>
     <string name="rec_cat_speech">Parole normale</string>
     <string name="rec_cat_speech_desc">Parle, lis à voix haute, dis « Claude » dans des phrases, au téléphone. Quelques minutes.</string>
     <string name="rec_cat_noise">Bruit de fond</string>
     <string name="rec_cat_noise_desc">Télé, musique, cuisine, voiture, bureau. Quelques minutes chacun.</string>
-    <string name="rec_note_label">Lieu ou distance (facultatif)</string>
-    <string name="rec_note_hint">ex. cuisine-3m</string>
+    <string name="rec_note_label">Phrase, lieu, distance</string>
+    <string name="rec_note_hint">ex. ok-cuisine-3m ou hey-salon-1m</string>
     <string name="rec_start_series">Démarrer la série</string>
     <string name="rec_stop_series">Arrêter la série</string>
     <string name="rec_start_long">Démarrer l\'enregistrement (10 min max)</string>
@@ -73,7 +73,7 @@
     <string name="rec_delete_last">Supprimer le dernier fichier (prise ratée)</string>
     <string name="rec_phase_idle">Prêt</string>
     <string name="rec_phase_ready">Bip… prépare-toi</string>
-    <string name="rec_phase_speak">Dis « Hey Claude »</string>
+    <string name="rec_phase_speak">Dis ta phrase</string>
     <string name="rec_phase_pause">Enregistré</string>
     <string name="rec_phase_recording">Enregistrement %1$d:%2$02d</string>
     <string name="rec_level">Niveau : %1$d dB (idéal entre -30 et -6 quand tu parles)</string>
