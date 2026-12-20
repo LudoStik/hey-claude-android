@@ -41,10 +41,11 @@ STEPS = int(os.environ.get("HEYCLAUDE_STEPS", "10000"))
 REAL_SHARE = float(os.environ.get("HEYCLAUDE_REAL_SHARE", "0.3"))
 PENALTY = 1000
 
-# Spoken by the synthetic voices as negatives: close to the wake word, but not it.
+# Spoken by the synthetic voices as negatives. Only phrases that clearly differ from
+# "hey claude" / "okay claude": near misses such as "salut claude" would make the model
+# more hesitant, and reacting reliably comes first.
 NEGATIVE_PHRASES = [
-    "claude", "hey cloud", "hey clara", "hey claudia", "hey clothes", "close the door",
-    "hey google", "okay", "salut claude", "merci claude", "allez claude", "bonjour claude",
+    "hey cloud", "hey clara", "hey google", "okay google", "close the door", "clothes",
 ]
 
 MODEL = "hey_claude_perso"

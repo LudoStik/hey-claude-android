@@ -16,8 +16,8 @@ Tes enregistrements vont dans `training/data/`, que git **ignore** : ta voix ne 
 
 ## Ce qu'il faut savoir avant de commencer
 
-- **Le modèle reconnaît une phrase, pas une personne.** S'entraîner sur ta voix le rend bien meilleur *pour toi* (accent, timbre, ton micro), mais il ne refusera pas de façon fiable quelqu'un d'autre qui dit la même chose. Et si toi-même tu dis « Hé Claude » à ton collègue, il se déclenchera. Si ça gêne au quotidien, la vraie solution est une phrase que tu n'emploies pas au bureau : « Ok Claude », par exemple, que personne ne dit à ton collègue.
-- **Deux phrases : « Hey Claude » et « Ok Claude ».** Le modèle apprend les deux. Enregistre-les à peu près autant l'une que l'autre, et note toujours la phrase dans le champ « Phrase, lieu, distance » (`hey-…` ou `ok-…`) : l'évaluation donnera alors un score par phrase.
+- **Deux phrases : « Hey Claude » et « Ok Claude ».** Les deux déclenchent l'appli. Enregistre-les à peu près autant l'une que l'autre, et note toujours la phrase dans le champ « Phrase, lieu, distance » (`hey-…` ou `ok-…`) : l'évaluation donnera alors un score par phrase.
+- **Le modèle reconnaît une phrase, pas une personne.** S'entraîner sur ta voix le rend bien meilleur *pour toi*, mais quelqu'un d'autre qui dit la même phrase pourra aussi le déclencher. La priorité ici est qu'il réagisse bien.
 - **Une seule voix, c'est risqué si on ne fait que ça** : le modèle apprendrait par cœur tes 100 enregistrements et raterait le 101e prononcé un peu autrement. C'est pour ça que le script garde les milliers de voix synthétiques et ajoute tes enregistrements par-dessus (environ 30 % des exemples positifs), chacun rejoué plusieurs fois avec du bruit et de la réverbération différents.
 - **Le modèle d'origine reste dans l'appli.** Tu peux revenir dessus à tout moment dans « Modèle du mot de réveil ».
 
@@ -49,7 +49,7 @@ Ces exemples ne servent **jamais** à l'entraînement : ils permettent de mesure
 
 ### Parole normale : 5 à 10 minutes au total
 
-Parle naturellement, lis un article à voix haute, téléphone. Glisse des phrases avec « Claude » sans « hey » (« Claude, tu as vu le mail ? », « j'ai vu Claude ce matin »). C'est ce qui apprend au modèle à ne pas réagir au prénom seul.
+Parle naturellement, lis un article à voix haute, téléphone. Parle de tout et de rien : c'est ce qui apprend au modèle à ne pas réagir à n'importe quelle conversation.
 
 ### Bruit de fond : 5 à 10 minutes au total
 
