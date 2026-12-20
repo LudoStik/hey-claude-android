@@ -25,9 +25,18 @@ jobs:
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/hey-claude.jks"
+            if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/hey-claude.jks" 2>/dev/null; then
+              echo "::error::KEYSTORE_BASE64 n'est pas du base64. Il faut y coller le TEXTE produit par la commande PowerShell (une très longue suite de lettres), pas la commande elle-même. Voir docs/SIGNATURE.md, étapes 4 et 5."
+              exit 1
+            fi
+            if ! keytool -list -keystore "$RUNNER_TEMP/hey-claude.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+              echo "::error::La clé est lisible mais KEYSTORE_PASSWORD ou KEY_ALIAS ne correspond pas (alias attendu : heyclaude). Vérifie ces deux secrets."
+              exit 1
+            fi
             echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/hey-claude.jks" >> "$GITHUB_ENV"
             echo "Fixed signing key restored."
           else
