@@ -30,6 +30,7 @@ import io.github.serifdrms.heyclaude.launch.ClaudeLauncher
 import io.github.serifdrms.heyclaude.launch.LaunchResult
 import io.github.serifdrms.heyclaude.settings.AppSettings
 import io.github.serifdrms.heyclaude.shizuku.ShizukuBridge
+import io.github.serifdrms.heyclaude.wakeword.ModelCatalog
 import io.github.serifdrms.heyclaude.wakeword.ModelIntegrityException
 import io.github.serifdrms.heyclaude.wakeword.WakeWordEngine
 import java.util.concurrent.Executors
@@ -114,6 +115,11 @@ class ListenerService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
+        if (intent?.action == ACTION_RELOAD) {
+            // Another model was picked in the UI: swap it in without leaving the foreground.
+            if (engine != null) reloadEngine() else stopSelf()
+            return START_NOT_STICKY
+        }
         if (intent?.action == ACTION_RECHECK) {
             // The UI is on screen, so the phone is certainly unlocked.
             if (engine != null) watchForUnlock() else stopSelf()
@@ -179,7 +185,9 @@ class ListenerService : Service() {
     }
 
     private fun loadEngine(): Boolean = try {
-        val loaded = WakeWordEngine.load(this, settings.threshold)
+        val spec = ModelCatalog.selected(this, settings.wakeWordId)
+            ?: throw java.io.FileNotFoundException("No wake word model is bundled")
+        val loaded = WakeWordEngine.load(this, settings.threshold, setOf(spec.id))
         engine = loaded
         ListenerState.setPhrases(loaded.phrases)
         mic = MicCapture(this, ::onChunk, ::onMicError)
@@ -192,6 +200,18 @@ class ListenerService : Service() {
         Log.e(TAG, "Could not load models", e)
         ListenerState.setStatus(ListenerStatus.Error(ErrorReason.MODELS, e.message))
         false
+    }
+
+    private fun reloadEngine() {
+        mic?.shutdown()
+        mic = null
+        engine?.close()
+        engine = null
+        if (!loadEngine()) {
+            stopSelf()
+            return
+        }
+        if (isUnlocked()) resumeIfUnlocked() else pause(ListenerStatus.PausedLocked)
     }
 
     /** Runs on the capture thread. */
@@ -311,6 +331,7 @@ class ListenerService : Service() {
         private const val NOTIFICATION_ID = 1
         private const val ACTION_STOP = "io.github.serifdrms.heyclaude.action.STOP"
         private const val ACTION_RECHECK = "io.github.serifdrms.heyclaude.action.RECHECK"
+        private const val ACTION_RELOAD = "io.github.serifdrms.heyclaude.action.RELOAD"
         private const val UNLOCK_CHECK_INTERVAL_MS = 500L
         private const val UNLOCK_CHECK_LIMIT = 120 // one minute of polling at most
         private const val MIC_FREE_DELAY_MS = 4_000L
@@ -323,6 +344,11 @@ class ListenerService : Service() {
         /** Asks a running service to look at the lock state again. Call while the UI is visible. */
         fun recheck(context: Context) {
             context.startService(Intent(context, ListenerService::class.java).setAction(ACTION_RECHECK))
+        }
+
+        /** Tells a running service to load the model picked in the settings. Call while the UI is visible. */
+        fun reload(context: Context) {
+            context.startService(Intent(context, ListenerService::class.java).setAction(ACTION_RELOAD))
         }
 
         fun stop(context: Context) {

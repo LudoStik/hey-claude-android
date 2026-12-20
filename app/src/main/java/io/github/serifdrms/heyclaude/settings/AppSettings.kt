@@ -20,6 +20,11 @@ class AppSettings(context: Context) {
             ?: LaunchMethod.ASSIST_KEY
         set(value) = prefs.edit { putString(KEY_LAUNCH_METHOD, value.name) }
 
+    /** Id of the wake word model to listen with (see ModelCatalog), or null for the default. */
+    var wakeWordId: String?
+        get() = prefs.getString(KEY_WAKE_WORD, null)
+        set(value) = prefs.edit { putString(KEY_WAKE_WORD, value) }
+
     /** How long to stay quiet after a detection, so Claude gets the microphone to itself. */
     var cooldownSeconds: Int
         get() = prefs.getInt(KEY_COOLDOWN, DEFAULT_COOLDOWN)
@@ -41,8 +46,10 @@ class AppSettings(context: Context) {
         private const val KEY_THRESHOLD = "threshold"
         private const val KEY_LAUNCH_METHOD = "launch_method"
         private const val KEY_COOLDOWN = "cooldown_seconds"
+        private const val KEY_WAKE_WORD = "wake_word_id"
 
-        const val MIN_THRESHOLD = 0.2f
+        // Low enough to see whether a model reacts at all while testing; real use sits higher.
+        const val MIN_THRESHOLD = 0.05f
         const val MAX_THRESHOLD = 0.9f
         const val DEFAULT_COOLDOWN = 10
         const val MIN_COOLDOWN = 3

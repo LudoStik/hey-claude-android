@@ -1,5 +1,13 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// Fixed signing key, so a new build installs over the old one without uninstalling.
+// The CI workflow restores the keystore from GitHub secrets and sets these variables.
+// Without them (a fork, a local build) Gradle falls back to the usual debug key.
+val signingKeystore: File? = System.getenv("SIGNING_KEYSTORE_FILE")
+    ?.takeIf { it.isNotBlank() }
+    ?.let(::File)
+    ?.takeIf { it.isFile }
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -14,8 +22,8 @@ android {
         applicationId = "io.github.serifdrms.heyclaude"
         minSdk = 29
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.3.1"
+        versionCode = 6
+        versionName = "0.4.0"
 
         // Real phones only; keeps the APK small.
         ndk {
@@ -23,8 +31,23 @@ android {
         }
     }
 
+    signingConfigs {
+        if (signingKeystore != null) {
+            create("fixed") {
+                storeFile = signingKeystore
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (signingKeystore != null) signingConfig = signingConfigs.getByName("fixed")
+        }
         release {
+            if (signingKeystore != null) signingConfig = signingConfigs.getByName("fixed")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

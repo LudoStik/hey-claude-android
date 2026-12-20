@@ -88,7 +88,7 @@ private fun readSetup(context: Context): SetupState {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onOpenRecorder: () -> Unit) {
     val context = LocalContext.current
     val settings = remember { AppSettings(context) }
     val status by ListenerState.status.collectAsStateWithLifecycle()
@@ -184,9 +184,16 @@ fun HomeScreen() {
                 ShizukuRow(shizuku)
             }
 
-            SectionCard(title = stringResource(R.string.wake_words_title)) {
-                ModelCatalog.wakeWords.forEach { spec ->
-                    Text("• ${spec.phrase}", style = MaterialTheme.typography.bodyLarge)
+            WakeWordCard(settings = settings, status = status)
+
+            SectionCard(title = stringResource(R.string.train_title)) {
+                Text(
+                    stringResource(R.string.train_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                FilledTonalButton(onClick = onOpenRecorder, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.train_open))
                 }
             }
 
@@ -255,6 +262,34 @@ private fun StatusCard(
                 }
                 if (!canStart) {
                     Text(stringResource(R.string.start_needs_mic), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WakeWordCard(settings: AppSettings, status: ListenerStatus) {
+    val context = LocalContext.current
+    val models = remember { ModelCatalog.available(context) }
+    var selectedId by remember { mutableStateOf(ModelCatalog.selected(context, settings.wakeWordId)?.id) }
+
+    SectionCard(title = stringResource(R.string.wake_words_title)) {
+        if (models.size <= 1) {
+            models.forEach { Text("• ${it.label}", style = MaterialTheme.typography.bodyLarge) }
+            Text(
+                stringResource(R.string.wake_words_only_one),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            models.forEach { spec ->
+                ChoiceRow(title = spec.label, note = null, selected = spec.id == selectedId) {
+                    if (spec.id == selectedId) return@ChoiceRow
+                    selectedId = spec.id
+                    settings.wakeWordId = spec.id
+                    val running = status != ListenerStatus.Stopped && status !is ListenerStatus.Error
+                    if (running) ListenerService.reload(context)
                 }
             }
         }

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hey Claude</string>
+
+    <string name="notification_channel">Écoute</string>
+    <string name="notification_title">À l\'écoute du mot de réveil</string>
+    <string name="notification_text">Le son reste sur ce téléphone. En pause quand l\'écran est verrouillé.</string>
+
+    <string name="action_start">Démarrer l\'écoute</string>
+    <string name="action_stop">Arrêter</string>
+    <string name="start_needs_mic">Autorise d\'abord le micro.</string>
+
+    <string name="status_title">État</string>
+    <string name="status_stopped">Arrêté</string>
+    <string name="status_listening">À l\'écoute</string>
+    <string name="status_paused_locked">En pause : écran verrouillé</string>
+    <string name="status_paused_cooldown">En pause : Claude vient d\'être ouvert</string>
+    <string name="status_paused_mic_busy">En pause : une autre appli (Claude par exemple) utilise le micro</string>
+    <string name="status_error_models">Les modèles du mot de réveil n\'ont pas pu être chargés.</string>
+    <string name="status_error_mic">Le micro n\'a pas pu être ouvert.</string>
+    <string name="status_error_permission">L\'autorisation du micro manque.</string>
+    <string name="level_label">Score : %1$d %% (déclenche à %2$d %%)</string>
+
+    <string name="setup_title">Configuration</string>
+    <string name="grant">Autoriser</string>
+    <string name="open_settings">Réglages</string>
+    <string name="open_store">Play Store</string>
+    <string name="setup_mic">Micro</string>
+    <string name="setup_mic_desc">Nécessaire pour entendre le mot de réveil.</string>
+    <string name="setup_notifications">Notifications</string>
+    <string name="setup_notifications_desc">Indique que l\'écoute est active et permet de l\'arrêter.</string>
+    <string name="setup_overlay">Afficher par-dessus les autres applis</string>
+    <string name="setup_overlay_desc">Utile seulement pour le repli en chat texte quand Shizuku ne tourne pas.</string>
+    <string name="setup_battery">Optimisation de batterie désactivée</string>
+    <string name="setup_battery_desc">Empêche le téléphone d\'endormir l\'appli.</string>
+    <string name="setup_claude">Appli Claude</string>
+    <string name="setup_claude_desc">Doit être installée.</string>
+    <string name="setup_shizuku">Shizuku</string>
+    <string name="shizuku_not_installed">Permet à l\'appli d\'appuyer sur la touche assistant, pour ouvrir Claude en mode vocal.</string>
+    <string name="shizuku_not_running">Arrêté. Démarre-le dans l\'appli Shizuku (à refaire après chaque redémarrage).</string>
+    <string name="shizuku_unsupported">Cette version de Shizuku est trop ancienne. Mets-la à jour.</string>
+    <string name="shizuku_no_permission">Démarré. Autorise cette appli à l\'utiliser.</string>
+    <string name="shizuku_ready">Prêt. Claude s\'ouvrira en mode vocal.</string>
+    <string name="shizuku_open">Ouvrir</string>
+    <string name="shizuku_grant_in_app">Autorise Hey Claude dans la liste de l\'appli Shizuku.</string>
+
+    <string name="wake_words_title">Modèle du mot de réveil</string>
+    <string name="wake_words_only_one">Un seul modèle est inclus. Entraîne-en un sur ta voix pour avoir le choix ici.</string>
+
+    <string name="train_title">Entraîner sur ma voix</string>
+    <string name="train_desc">Enregistre « Hey Claude » et des sons du quotidien en fichiers WAV, pour entraîner un modèle qui connaît ta voix et ton accent. C\'est la seule fonction qui enregistre du son, et seulement pendant que tu enregistres.</string>
+    <string name="train_open">Enregistrer des exemples</string>
+
+    <string name="rec_title">Exemples d\'entraînement</string>
+    <string name="rec_back">← Retour</string>
+    <string name="rec_intro">Choisis quoi enregistrer, puis appuie sur Démarrer. En série, le téléphone bipe, tu dis « Hey Claude » une fois, et ça recommence quelques secondes plus tard : tu peux donc t\'éloigner du téléphone. Garde cet écran ouvert : il reste allumé pendant l\'enregistrement.</string>
+    <string name="rec_listener_stopped">L\'écoute du mot de réveil a été arrêtée pour ne pas partager le micro. Relance-la depuis l\'écran principal ensuite.</string>
+    <string name="rec_what">Quoi enregistrer</string>
+    <string name="rec_cat_wake">« Hey Claude » (entraînement)</string>
+    <string name="rec_cat_wake_desc">Environ 100 exemples : pièces, distances, vitesses et humeurs différentes.</string>
+    <string name="rec_cat_wake_test">« Hey Claude » (test)</string>
+    <string name="rec_cat_wake_test_desc">Environ 20 exemples, un autre jour. Jamais utilisés pour l\'entraînement, seulement pour mesurer le modèle.</string>
+    <string name="rec_cat_speech">Parole normale</string>
+    <string name="rec_cat_speech_desc">Parle, lis à voix haute, dis « Claude » dans des phrases, au téléphone. Quelques minutes.</string>
+    <string name="rec_cat_noise">Bruit de fond</string>
+    <string name="rec_cat_noise_desc">Télé, musique, cuisine, voiture, bureau. Quelques minutes chacun.</string>
+    <string name="rec_note_label">Lieu ou distance (facultatif)</string>
+    <string name="rec_note_hint">ex. cuisine-3m</string>
+    <string name="rec_start_series">Démarrer la série</string>
+    <string name="rec_stop_series">Arrêter la série</string>
+    <string name="rec_start_long">Démarrer l\'enregistrement (10 min max)</string>
+    <string name="rec_stop_save">Arrêter et enregistrer</string>
+    <string name="rec_delete_last">Supprimer le dernier fichier (prise ratée)</string>
+    <string name="rec_phase_idle">Prêt</string>
+    <string name="rec_phase_ready">Bip… prépare-toi</string>
+    <string name="rec_phase_speak">Dis « Hey Claude »</string>
+    <string name="rec_phase_pause">Enregistré</string>
+    <string name="rec_phase_recording">Enregistrement %1$d:%2$02d</string>
+    <string name="rec_level">Niveau : %1$d dB (idéal entre -30 et -6 quand tu parles)</string>
+    <string name="rec_saved_session">Enregistrés pendant cette séance : %1$d</string>
+    <string name="rec_quality_ok">Dernier exemple OK.</string>
+    <string name="rec_quality_quiet">Dernier exemple très faible. Normal si tu étais loin ; si tu étais près, parle plus fort ou supprime-le.</string>
+    <string name="rec_quality_quiet_long">Cet enregistrement est très faible. Normal pour une pièce calme.</string>
+    <string name="rec_quality_clipped">Dernier exemple saturé (trop fort ou trop près). Mieux vaut le supprimer.</string>
+    <string name="rec_error">Erreur : %1$s</string>
+    <string name="rec_where">Les fichiers sont dans Téléchargements/HeyClaude/ (Download/HeyClaude) sur le téléphone, un dossier par type. Copie ce dossier sur ton PC avec un câble USB ou ton gestionnaire de fichiers. Cette appli n\'a pas accès à internet et n\'envoie rien.</string>
+    <string name="rec_tips">Conseils : dis-le comme tu le diras vraiment, parfois vite, parfois fatigué, de 30 cm jusqu\'à l\'autre bout de la pièce. N\'enregistre personne sans lui demander.</string>
+
+    <string name="launch_title">Comment ouvrir Claude</string>
+    <string name="launch_voice">Mode vocal, comme la touche latérale (recommandé)</string>
+    <string name="launch_voice_needs_shizuku">Nécessite Shizuku. Tant qu\'il n\'est pas prêt, c\'est le chat texte qui s\'ouvre.</string>
+    <string name="launch_text">Chat texte (fonctionne sans Shizuku)</string>
+    <string name="launch_test_now">Tester</string>
+    <string name="launch_test_delayed">Tester dans 5 s</string>
+    <string name="launch_test_delayed_toast">Va sur l\'écran d\'accueil. Claude s\'ouvre dans 5 secondes.</string>
+
+    <string name="tuning_title">Réglages</string>
+    <string name="threshold_label">Seuil de déclenchement : %1$d %%</string>
+    <string name="threshold_desc">Plus bas, ça se déclenche plus facilement mais peut réagir à d\'autres paroles. Plus haut, c\'est plus strict.</string>
+    <string name="cooldown_label">Pause après l\'ouverture de Claude : %1$d s</string>
+    <string name="cooldown_desc">L\'écoute reste coupée au moins ce temps-là, et attend qu\'aucune autre appli n\'utilise le micro.</string>
+
+    <string name="footer_privacy">Cette appli n\'a pas l\'autorisation internet. Pendant l\'écoute, le son est traité sur le téléphone par morceaux de 80 ms et n\'est jamais stocké. Seul l\'enregistreur d\'exemples enregistre du son, pendant que tu l\'utilises.</string>
+    <string name="footer_unofficial">Projet non officiel. Ni affilié à Anthropic ni approuvé par Anthropic.</string>
+</resources>

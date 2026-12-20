@@ -24,7 +24,8 @@ class WakeWordEngine private constructor(
     companion object {
         private const val TAG = "WakeWordEngine"
 
-        fun load(context: Context, threshold: Float): WakeWordEngine {
+        /** Loads only the wake word models whose id is in [wakeWordIds]. */
+        fun load(context: Context, threshold: Float, wakeWordIds: Set<String>): WakeWordEngine {
             val env = OrtEnvironment.getEnvironment()
             val loaded = mutableListOf<OnnxModel>()
             try {
@@ -50,7 +51,7 @@ class WakeWordEngine private constructor(
 
                 val wakeWords = mutableListOf<WakeWord>()
                 val phrases = mutableListOf<String>()
-                for (spec in ModelCatalog.wakeWords) {
+                for (spec in ModelCatalog.wakeWords.filter { it.id in wakeWordIds }) {
                     val bytes = try {
                         readVerified(context, spec.asset)
                     } catch (e: FileNotFoundException) {

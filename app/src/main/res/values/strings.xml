@@ -44,7 +44,47 @@
     <string name="shizuku_open">Open</string>
     <string name="shizuku_grant_in_app">Allow Hey Claude in the Shizuku app\'s list.</string>
 
-    <string name="wake_words_title">Wake words</string>
+    <string name="wake_words_title">Wake word model</string>
+    <string name="wake_words_only_one">Only one model is bundled. Train one on your own voice to get a choice here.</string>
+
+    <string name="train_title">Train on my voice</string>
+    <string name="train_desc">Record "Hey Claude" and some everyday sound as WAV files, to train a model that knows your voice and accent. This is the only feature that saves audio, and only while you record.</string>
+    <string name="train_open">Record training clips</string>
+
+    <string name="rec_title">Training clips</string>
+    <string name="rec_back">← Back</string>
+    <string name="rec_intro">Pick what to record, then press Start. In a series, the phone beeps, you say "Hey Claude" once, and it starts again a few seconds later, so you can step back from the phone. Keep this screen open: the screen stays on while you record.</string>
+    <string name="rec_listener_stopped">Listening for the wake word was stopped so it doesn't share the microphone. Start it again from the main screen afterwards.</string>
+    <string name="rec_what">What to record</string>
+    <string name="rec_cat_wake">"Hey Claude" (training)</string>
+    <string name="rec_cat_wake_desc">About 100 clips: different rooms, distances, speeds and moods.</string>
+    <string name="rec_cat_wake_test">"Hey Claude" (test)</string>
+    <string name="rec_cat_wake_test_desc">About 20 clips, on another day. Never used for training, only to measure the model.</string>
+    <string name="rec_cat_speech">Normal speech</string>
+    <string name="rec_cat_speech_desc">Talk, read aloud, say "Claude" in sentences, phone calls. A few minutes.</string>
+    <string name="rec_cat_noise">Background noise</string>
+    <string name="rec_cat_noise_desc">TV, music, kitchen, car, office. A few minutes each.</string>
+    <string name="rec_note_label">Place or distance (optional)</string>
+    <string name="rec_note_hint">e.g. kitchen-3m</string>
+    <string name="rec_start_series">Start the series</string>
+    <string name="rec_stop_series">Stop the series</string>
+    <string name="rec_start_long">Start recording (10 min max)</string>
+    <string name="rec_stop_save">Stop and save</string>
+    <string name="rec_delete_last">Delete the last file (bad take)</string>
+    <string name="rec_phase_idle">Ready</string>
+    <string name="rec_phase_ready">Beep… get ready</string>
+    <string name="rec_phase_speak">Say "Hey Claude"</string>
+    <string name="rec_phase_pause">Saved</string>
+    <string name="rec_phase_recording">Recording %1$d:%2$02d</string>
+    <string name="rec_level">Level: %1$d dB (best between -30 and -6 when you speak)</string>
+    <string name="rec_saved_session">Saved this session: %1$d</string>
+    <string name="rec_quality_ok">Last clip OK.</string>
+    <string name="rec_quality_quiet">Last clip is very quiet. Fine for a far-away take, but if you were close, speak louder or delete it.</string>
+    <string name="rec_quality_quiet_long">This recording is very quiet. That's fine for a calm room.</string>
+    <string name="rec_quality_clipped">Last clip is saturated (too loud or too close). Better delete it.</string>
+    <string name="rec_error">Error: %1$s</string>
+    <string name="rec_where">Files are saved in Download/HeyClaude/ on the phone, one folder per type. Copy that folder to your computer with a USB cable or your file manager. This app has no internet access and sends nothing.</string>
+    <string name="rec_tips">Tips: say it the way you will really say it, sometimes quickly, sometimes tired, from 30 cm up to across the room. Don't record other people without asking them.</string>
 
     <string name="launch_title">How to open Claude</string>
     <string name="launch_voice">Voice mode, like the side key (recommended)</string>
@@ -60,6 +100,6 @@
     <string name="cooldown_label">Pause after opening Claude: %1$d s</string>
     <string name="cooldown_desc">Listening stays off at least this long. It also waits until no other app is using the microphone.</string>
 
-    <string name="footer_privacy">This app has no internet permission. Audio is processed on the phone in 80 ms pieces and is never stored.</string>
+    <string name="footer_privacy">This app has no internet permission. While listening, audio is processed on the phone in 80 ms pieces and is never stored. Only the training recorder saves audio, while you use it.</string>
     <string name="footer_unofficial">Unofficial project. Not affiliated with or endorsed by Anthropic.</string>
 </resources>
