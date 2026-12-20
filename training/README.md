@@ -67,37 +67,33 @@ Télé, radio, musique, cuisine, voiture, open space. Plusieurs prises de 1 à 3
 
 ---
 
-## 3. Entraîner dans Google Colab (environ 1 h)
+## 3. Entraîner dans Google Colab (environ 1 h 15, une seule cellule)
 
-Pourquoi Colab plutôt que ton PC : le notebook d'openWakeWord ne fonctionne que sous Linux et télécharge 16 Go de données. Sur Windows il faudrait installer WSL2 et CUDA, pour un résultat pas plus rapide que la carte graphique T4 gratuite de Colab.
+Pourquoi Colab plutôt que ton PC : l'entraînement d'openWakeWord ne fonctionne que sous Linux et télécharge 16 Go de données. Colab fournit gratuitement un ordinateur Linux avec une carte graphique.
 
-1. Ouvre le notebook indiqué dans le README principal :
-   https://colab.research.google.com/github/Oreozisbored/openWakeWord/blob/modernize-training-notebook/notebooks/automatic_model_training.ipynb
-2. **Exécution → Modifier le type d'exécution → GPU T4**.
-3. Lance **une par une** les étapes **1, 2, 3 et 4** (bouton ▶ de chaque cellule ; l'étape 4 télécharge 16 Go, compte 10-15 min).
-   - Si l'étape 3 échoue avec `undefined symbol: torch_exception_get_what_without_backtrace`, ajoute la cellule décrite dans le README principal (section *Training your own wake word*), puis relance l'étape 3.
-4. *(Facultatif mais conseillé)* Étape 6 : remplace la phrase par `hey clode`, puis `okay clode`, et écoute. Ce sont des orthographes « à l'anglaise » qui font prononcer la voix synthétique (anglaise) plus près d'un « Claude » à la française. Par défaut, le script utilise `hey claude`, `hey clode`, `okay claude` et `okay clode`.
-5. **Ne lance pas** les étapes 5, 7, 8, 9. À la place, ajoute une cellule (bouton **+ Code**) et colle :
+1. Va sur https://colab.research.google.com et crée un **nouveau notebook**.
+2. Menu **Exécution → Modifier le type d'exécution → GPU T4 → Enregistrer**.
+3. Colle ceci dans la cellule et lance-la (bouton ▶) :
 
    ```python
    from google.colab import drive
    drive.mount("/content/drive")
    !rm -rf /content/hey-claude-android
-   !git clone --depth 1 https://github.com/LudoStik/hey-claude-android /content/hey-claude-android
+   !git clone --depth 1 -b claude/personal-wakeword https://github.com/LudoStik/hey-claude-android /content/hey-claude-android
    import os
    os.environ["HEYCLAUDE_RECORDINGS"] = "/content/drive/MyDrive/HeyClaude"
-   # os.environ["HEYCLAUDE_PHRASES"] = "hey claude|okay claude"   # pour changer les phrases des voix synthétiques
    %run /content/hey-claude-android/training/colab_personal.py
    ```
 
-   Colab demande l'accès à ton Drive : accepte (c'est Colab qui lit ton Drive, pas l'appli).
-6. Compte 40 à 60 minutes. À la fin, le navigateur télécharge quatre fichiers :
-   - `hey_claude_perso.onnx` : le modèle ;
-   - `hey_claude_perso.onnx.sha256` : son empreinte ;
-   - `hey_claude_perso_evaluation.txt` : la comparaison ancien / nouveau modèle sur tes exemples de test ;
-   - `report.txt` : ce qui a été gardé ou rejeté dans tes enregistrements.
+4. Accepte l'accès à ton Drive (c'est Colab qui lit ton Drive, pas l'appli), puis laisse tourner. Garde l'onglet ouvert et l'ordinateur allumé.
 
-> Si la cellule clone le dépôt alors que ces scripts ne sont pas encore sur la branche `main`, ajoute `-b claude/personal-wakeword` après `--depth 1`.
+Le script enchaîne tout seul : installation (les étapes 1 à 4 du notebook du README, y compris le téléchargement de 16 Go et la correction connue de torch), préparation de tes enregistrements, voix synthétiques, entraînement, puis évaluation. À la fin, le navigateur télécharge quatre fichiers :
+- `hey_claude_perso.onnx` : le modèle ;
+- `hey_claude_perso.onnx.sha256` : son empreinte ;
+- `hey_claude_perso_evaluation.txt` : la comparaison ancien / nouveau modèle sur tes exemples de test ;
+- `report.txt` : ce qui a été gardé ou rejeté dans tes enregistrements.
+
+Si ça s'arrête sur une erreur, relance simplement la cellule : les étapes déjà faites sont sautées. Si l'erreur revient, envoie le message à Claude.
 
 ---
 

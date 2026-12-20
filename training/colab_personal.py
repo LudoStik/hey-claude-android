@@ -1,17 +1,21 @@
 """
-Trains a personal "Hey Claude" model in Google Colab: the openWakeWord notebook's synthetic
-voices plus your own recordings. Run it from the notebook linked in the README, after its
-steps 1 to 4 (environment, models, datasets). It replaces steps 5 to 9.
+Trains a personal "Hey Claude" / "Ok Claude" model in Google Colab: the openWakeWord
+synthetic voices plus your own recordings, in a single notebook cell.
 
-In a new notebook cell:
+1. Open https://colab.research.google.com, create a new notebook.
+2. Runtime > Change runtime type > T4 GPU.
+3. Paste this in the cell and run it (about 1 h 15):
 
     from google.colab import drive
     drive.mount("/content/drive")
     !rm -rf /content/hey-claude-android
-    !git clone --depth 1 https://github.com/LudoStik/hey-claude-android /content/hey-claude-android
+    !git clone --depth 1 -b claude/personal-wakeword https://github.com/LudoStik/hey-claude-android /content/hey-claude-android
     import os
     os.environ["HEYCLAUDE_RECORDINGS"] = "/content/drive/MyDrive/HeyClaude"
     %run /content/hey-claude-android/training/colab_personal.py
+
+The script first runs the set-up cells (steps 1 to 4) of the openWakeWord training notebook
+linked in the README, pinned to a known version, unless they already ran in this session.
 
 Optional settings, as environment variables set before %run:
     HEYCLAUDE_PHRASES   phrases for the synthetic voices, separated by |
@@ -61,6 +65,62 @@ def run(cmd: list[str], title: str):
     env = dict(os.environ, MPLBACKEND="Agg")
     if subprocess.run(cmd, env=env).returncode != 0:
         raise RuntimeError(f"Échec : {title}. Regarde les messages au-dessus.")
+
+
+# The openWakeWord notebook from the README, pinned to the commit this script was written for.
+NOTEBOOK_URL = ("https://raw.githubusercontent.com/Oreozisbored/openWakeWord/"
+                "7b11c8fd45ee3f486cf3fa017379be121a35baea/notebooks/automatic_model_training.ipynb")
+SETUP_CELLS = [
+    "Install System Packages and Set Up Python Environment",   # step 1
+    "Inspect Hardware Environment",                            # step 2
+    "Download Models and Checkpoints",                         # step 3
+    "Download Validation and Background Audio Datasets",       # step 4 (16 GB)
+]
+TORCH_FIX = ('{uv} pip install --python /content/py311 --reinstall "torch==2.8.0" "torchaudio==2.8.0" '
+             '--index-url https://download.pytorch.org/whl/cu126')
+
+
+def py311_torch_ok() -> bool:
+    return subprocess.run([PY311, "-c", "import torch, torchaudio"], capture_output=True).returncode == 0
+
+
+def run_notebook_setup():
+    """Runs steps 1 to 4 of the notebook in this session, so a single cell is enough."""
+    if all(os.path.exists(p) for p in (PY311, "/content/piper-sample-generator/models/en-us-libritts-high.pt",
+                                       "/content/openwakeword_features_ACAV100M_2000_hrs_16bit.npy",
+                                       "/content/background_clips")):
+        print("Étapes 1 à 4 du notebook déjà faites dans cette session.")
+        return
+    import json
+    import urllib.request
+    from IPython import get_ipython
+    ip = get_ipython()
+    if ip is None:
+        raise RuntimeError("Lance ce script depuis Colab avec %run.")
+    notebook = json.load(urllib.request.urlopen(NOTEBOOK_URL))
+    cells = {}
+    for cell in notebook["cells"]:
+        source = "".join(cell["source"])
+        for title in SETUP_CELLS:
+            if cell["cell_type"] == "code" and title in source:
+                cells[title] = source
+    missing = [t for t in SETUP_CELLS if t not in cells]
+    if missing:
+        raise RuntimeError(f"Cellules introuvables dans le notebook : {missing}")
+    for n, title in enumerate(SETUP_CELLS, start=1):
+        print(f"\n=== Notebook, étape {n}/4 : {title} ===", flush=True)
+        if not ip.run_cell(cells[title]).success:
+            raise RuntimeError(f"L'étape {n} du notebook a échoué. Regarde les messages au-dessus.")
+        if n == 1 and not py311_torch_ok():
+            # Known issue (README): torch and torchaudio installed in mismatched versions.
+            print("Correction de la version de torch (problème connu)…", flush=True)
+            uv = ip.user_ns.get("UV_BIN", "uv")
+            subprocess.run(TORCH_FIX.format(uv=uv), shell=True, check=True)
+        if n == 3 and not py311_torch_ok():
+            uv = ip.user_ns.get("UV_BIN", "uv")
+            subprocess.run(TORCH_FIX.format(uv=uv), shell=True, check=True)
+            if not ip.run_cell(cells[title]).success:
+                raise RuntimeError("L'étape 3 du notebook a échoué après correction de torch.")
 
 
 def check_environment():
@@ -162,6 +222,10 @@ def inject_real_clips():
 
 
 def main():
+    if not RECORDINGS.is_dir():
+        raise RuntimeError(f"Dossier d'enregistrements introuvable : {RECORDINGS}\n"
+                           "Copie le dossier HeyClaude du téléphone dans Google Drive (Mon Drive).")
+    run_notebook_setup()
     check_environment()
     TRAINING.joinpath("data").mkdir(exist_ok=True)
 
