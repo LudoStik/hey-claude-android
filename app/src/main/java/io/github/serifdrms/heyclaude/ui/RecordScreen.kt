@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.serifdrms.heyclaude.R
 import io.github.serifdrms.heyclaude.recording.RecordingCategory
@@ -96,6 +97,12 @@ fun RecordScreen(onBack: () -> Unit) {
             view.keepScreenOn = false
             session.shutdown()
         }
+    }
+
+    // Android silences the microphone of apps in the background, so leaving the screen
+    // (home button, screen lock) ends the take instead of recording silence.
+    LifecycleStartEffect(Unit) {
+        onStopOrDispose { session.stop() }
     }
 
     LaunchedEffect(state.savedThisSession) {
