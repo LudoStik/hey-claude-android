@@ -83,7 +83,8 @@ class RecordingSession(context: Context) {
                 running = false
                 try {
                     record.stop()
-                } catch (_: IllegalStateException) {
+                } catch (e: IllegalStateException) {
+                    Log.w(TAG, "stop() on an inactive recorder", e)
                 }
                 record.release()
                 _state.update { it.copy(phase = Phase.IDLE, level = 0f) }

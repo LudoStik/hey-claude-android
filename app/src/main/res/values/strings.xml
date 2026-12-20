@@ -54,7 +54,7 @@
     <string name="rec_title">Training clips</string>
     <string name="rec_back">← Back</string>
     <string name="rec_intro">Pick what to record, then press Start. In a series, the phone beeps, you say "Hey Claude" once, and it starts again a few seconds later, so you can step back from the phone. Keep this screen open: the screen stays on while you record.</string>
-    <string name="rec_listener_stopped">Listening for the wake word was stopped so it doesn't share the microphone. Start it again from the main screen afterwards.</string>
+    <string name="rec_listener_stopped">Listening for the wake word was stopped so it doesn\'t share the microphone. Start it again from the main screen afterwards.</string>
     <string name="rec_what">What to record</string>
     <string name="rec_cat_wake">"Hey Claude" (training)</string>
     <string name="rec_cat_wake_desc">About 100 clips: different rooms, distances, speeds and moods.</string>
@@ -80,11 +80,11 @@
     <string name="rec_saved_session">Saved this session: %1$d</string>
     <string name="rec_quality_ok">Last clip OK.</string>
     <string name="rec_quality_quiet">Last clip is very quiet. Fine for a far-away take, but if you were close, speak louder or delete it.</string>
-    <string name="rec_quality_quiet_long">This recording is very quiet. That's fine for a calm room.</string>
+    <string name="rec_quality_quiet_long">This recording is very quiet. That\'s fine for a calm room.</string>
     <string name="rec_quality_clipped">Last clip is saturated (too loud or too close). Better delete it.</string>
     <string name="rec_error">Error: %1$s</string>
     <string name="rec_where">Files are saved in Download/HeyClaude/ on the phone, one folder per type. Copy that folder to your computer with a USB cable or your file manager. This app has no internet access and sends nothing.</string>
-    <string name="rec_tips">Tips: say it the way you will really say it, sometimes quickly, sometimes tired, from 30 cm up to across the room. Don't record other people without asking them.</string>
+    <string name="rec_tips">Tips: say it the way you will really say it, sometimes quickly, sometimes tired, from 30 cm up to across the room. Don\'t record other people without asking them.</string>
 
     <string name="launch_title">How to open Claude</string>
     <string name="launch_voice">Voice mode, like the side key (recommended)</string>
