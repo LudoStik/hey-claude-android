@@ -1,0 +1,26 @@
+name: Temporary signing check
+on:
+  push:
+    branches: ["claude/personal-wakeword"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Throwaway key, same path as the real workflow
+        run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/k.jks" -alias heyclaude -keyalg RSA -keysize 2048 \
+            -validity 1 -storetype PKCS12 -storepass throwaway -dname "CN=Throwaway Test"
+          B64=$(base64 -w0 "$RUNNER_TEMP/k.jks"); echo "$B64" | base64 -d > "$RUNNER_TEMP/hey-claude.jks"
+          echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/hey-claude.jks" >> "$GITHUB_ENV"
+      - name: Build
+        env: { SIGNING_STORE_PASSWORD: throwaway, SIGNING_KEY_ALIAS: heyclaude, SIGNING_KEY_PASSWORD: throwaway }
+        run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Must be signed with the throwaway key
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/*.apk | tee out.txt
+          grep -q "CN=Throwaway Test" out.txt
