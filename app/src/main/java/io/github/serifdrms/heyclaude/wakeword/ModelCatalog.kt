@@ -44,9 +44,19 @@ object ModelCatalog {
                 path = "models/hey_claude.onnx",
                 sha256 = "3b37e6def0e31c302520da8434c5720c7da6409874dfe721edf0acd0b0125f7f",
             ),
-            label = "Hey Claude (original model, synthetic English voices)",
+            label = "Hey Claude (modèle d'origine, voix anglaises synthétiques)",
         ),
         // PERSONAL-MODEL-START (managed by training/finalize_model.py)
+        // Trained on synthetic speech plus the owner's own recordings. CC BY-NC-SA 4.0, see NOTICE.
+        WakeWordSpec(
+            id = "hey_claude_perso",
+            phrase = "Hey Claude / Ok Claude",
+            asset = ModelAsset(
+                path = "models/hey_claude_perso.onnx",
+                sha256 = "94e1bfb3f12d613fdf9def31f4b59479eb4dbb9534fb172ee0ef942b9f8518d0",
+            ),
+            label = "Hey / Ok Claude (ma voix, entraîné le 20/12/2026)",
+        ),
         // PERSONAL-MODEL-END
     )
 
@@ -56,9 +66,13 @@ object ModelCatalog {
         return wakeWords.filter { it.asset.path.substringAfter("models/") in bundled }
     }
 
-    /** The model to listen with: the saved choice if it is bundled, else the first one. */
+    /** The model to listen with: the saved choice if it is bundled, else the personal model, else the first one. */
     fun selected(context: Context, savedId: String?): WakeWordSpec? {
         val models = available(context)
-        return models.firstOrNull { it.id == savedId } ?: models.firstOrNull()
+        return models.firstOrNull { it.id == savedId }
+            ?: models.firstOrNull { it.id == PERSONAL_ID }
+            ?: models.firstOrNull()
     }
+
+    const val PERSONAL_ID = "hey_claude_perso"
 }
